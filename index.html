@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>دليفري النجار - تسجيل أوردر</title>
+  <style>
+    body{font-family:Arial; background:#f6f6f6; margin:0; padding:16px}
+    .box{max-width:520px; margin:auto; background:#fff; padding:16px; border-radius:14px}
+    h1{margin:0 0 12px; font-size:22px}
+    label{display:block; margin:10px 0 6px}
+    input,select,textarea,button{
+      width:100%; padding:12px; border:1px solid #ddd; border-radius:12px; font-size:16px
+    }
+    button{background:#111; color:#fff; border:none; margin-top:14px; cursor:pointer}
+    .small{color:#666; font-size:13px; margin-top:10px}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>دليفري النجار</h1>
+    <p class="small">تسجيل أوردر جديد</p>
+
+    <label>اسم المكان (المطعم / المحل)</label>
+    <input id="place" placeholder="مثال: كشري التحرير" />
+
+    <label>عنوان الاستلام</label>
+    <input id="pickup" placeholder="مثال: شارع كذا - الدور كذا" />
+
+    <label>عنوان التسليم</label>
+    <input id="drop" placeholder="مثال: مدينة نصر - شارع..." />
+
+    <label>رقم العميل</label>
+    <input id="phone" placeholder="01xxxxxxxxx" />
+
+    <label>اختار المندوب</label>
+    <select id="rider">
+      <option>مندوب 1</option>
+      <option>مندوب 2</option>
+      <option>مندوب 3</option>
+      <option>مندوب 4</option>
+    </select>
+
+    <label>ملاحظات</label>
+    <textarea id="notes" rows="3" placeholder="أي تفاصيل إضافية..."></textarea>
+
+    <button onclick="saveOrder()">تسجيل الأوردر</button>
+
+    <p class="small" id="msg"></p>
+  </div>
+
+<script>
+function saveOrder(){
+  const order = {
+    place: document.getElementById("place").value.trim(),
+    pickup: document.getElementById("pickup").value
